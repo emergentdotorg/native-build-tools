@@ -65,7 +65,7 @@ public abstract class NativeImageConfigurationUtils implements SharedConstants {
     public static Path nativeImageExeCache;
     public static Path nativeImageExeCacheSupportingToolchain;
 
-    public static Path getJavaHomeNativeImage(String javaHomeVariable, Boolean failFast, Logger logger) throws MojoExecutionException {
+    private static Path getJavaHomeNativeImage(String javaHomeVariable, Boolean failFast, Logger logger) throws MojoExecutionException {
         String graalHome = System.getenv(javaHomeVariable);
         if (graalHome == null) {
             return null;
@@ -103,7 +103,7 @@ public abstract class NativeImageConfigurationUtils implements SharedConstants {
         return nativeImageExe;
     }
 
-    public static Path getNativeImageFromPath() {
+    private static Path getNativeImageFromPath() {
         Optional<Path> exePath = Stream.of(System.getenv("PATH").split(Pattern.quote(File.pathSeparator)))
                 .map(Paths::get)
                 .filter(path -> Files.exists(path.resolve(NATIVE_IMAGE_EXE)))
@@ -126,7 +126,7 @@ public abstract class NativeImageConfigurationUtils implements SharedConstants {
         return getNativeImage(logger);
     }
 
-    public static Path getToolchainNativeImage(Logger logger, ToolchainManager toolchainManager, MavenSession session, boolean enforceToolchain) throws MojoExecutionException {
+    private static Path getToolchainNativeImage(Logger logger, ToolchainManager toolchainManager, MavenSession session, boolean enforceToolchain) throws MojoExecutionException {
         final Toolchain toolchain = toolchainManager.getToolchainFromBuildContext("jdk", session);
 
         if (toolchain != null) {

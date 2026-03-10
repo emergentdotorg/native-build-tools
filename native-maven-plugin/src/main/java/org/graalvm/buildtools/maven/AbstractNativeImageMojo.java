@@ -542,7 +542,7 @@ public abstract class AbstractNativeImageMojo extends AbstractNativeMojo {
         NativeImageUtils.checkVersion(requiredVersion, getVersionInformation(logger));
     }
 
-    protected static boolean isOracleGraalVM(Logger logger) throws MojoExecutionException {
+    protected boolean isOracleGraalVM(Logger logger) throws MojoExecutionException {
         return getVersionInformation(logger).contains(ORACLE_GRAALVM_IDENTIFIER);
     }
 
@@ -552,12 +552,12 @@ public abstract class AbstractNativeImageMojo extends AbstractNativeMojo {
      * @return the output as a string joined by "\n".
      * @throws MojoExecutionException when any errors occurred.
      */
-    protected static String getVersionInformation(Logger logger) throws MojoExecutionException {
+    protected String getVersionInformation(Logger logger) throws MojoExecutionException {
         if (nativeImageVersionInformation != null) {
             return nativeImageVersionInformation;
         }
 
-        Path nativeImageExecutable = NativeImageConfigurationUtils.getNativeImage(logger);
+        Path nativeImageExecutable = NativeImageConfigurationUtils.getNativeImageSupportingToolchain(logger, toolchainManager, session, enforceToolchain);
         try {
             ProcessBuilder processBuilder = new ProcessBuilder(nativeImageExecutable.toString());
             processBuilder.command().add("--version");
